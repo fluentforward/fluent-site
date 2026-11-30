@@ -63,6 +63,7 @@ export function planCompletedEvent(input: {
   planId: string
   planTitle: string
   scopingUrl: string
+  downloadUrl: string
   attribution: PlannerAttribution
   teamSize?: string | null
   metaLeadId?: string | null
@@ -73,6 +74,7 @@ export function planCompletedEvent(input: {
     planId: input.planId,
     planTitle: input.planTitle,
     scopingUrl: input.scopingUrl,
+    downloadUrl: input.downloadUrl,
     variant: input.attribution.variant || 'agent_planner',
     ...utmProperties(input.attribution),
   }
