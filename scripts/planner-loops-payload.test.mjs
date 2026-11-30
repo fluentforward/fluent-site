@@ -27,12 +27,15 @@ test('plan transactional email uses downloadUrl and no attachment', () => {
 })
 
 test('plan_completed carries the title and the link, not the answers', () => {
+  const downloadUrl =
+    'https://www.fluentforward.com/api/agent-planner/pdf?plan=plan-1&exp=1700000000&sig=abc'
   const payload = planCompletedEvent({
     email: 'ada@firm.co.uk',
     userId: 'session-1',
     planId: 'plan-1',
     planTitle: 'Monthly client report agent',
     scopingUrl: 'https://www.fluentforward.com/contact?plan=plan-1',
+    downloadUrl,
     attribution: { variant: 'agent_planner', utm_source: 'linkedin' },
     teamSize: '10-49',
     metaLeadId: 'lead123',
@@ -42,6 +45,9 @@ test('plan_completed carries the title and the link, not the answers', () => {
   assert.equal(payload.eventName, 'plan_completed')
   const properties = payload.eventProperties
   assert.equal(properties.planTitle, 'Monthly client report agent')
+  assert.equal(properties.downloadUrl, downloadUrl)
+  assert.equal(typeof properties.downloadUrl, 'string')
+  assert.equal(properties.downloadUrl.includes('/api/agent-planner/pdf'), true)
   assert.equal(properties.utm_source, 'linkedin')
   assert.equal(properties.teamSize, '10-49')
   assert.equal(properties.metaLeadId, 'lead123')
@@ -86,6 +92,7 @@ test('plan_completed can flag plan-only leads for Loops filters', () => {
     planId: 'plan-2',
     planTitle: 'Weekly sales follow-up agent',
     scopingUrl: 'https://www.fluentforward.com/contact?plan=plan-2',
+    downloadUrl: 'https://www.fluentforward.com/api/agent-planner/pdf?plan=plan-2&exp=1700000000&sig=abc',
     attribution: { variant: 'agent_planner', utm_medium: 'instant_form' },
     teamSize: '1-9',
     planOnly: true,

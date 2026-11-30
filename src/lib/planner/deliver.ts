@@ -131,6 +131,7 @@ export async function deliverPlan(sessionId: string): Promise<void> {
             planId: session.publicId,
             planTitle: plan.title,
             scopingUrl,
+            downloadUrl,
             attribution,
             teamSize: session.teamSize,
             metaLeadId: session.metaLeadId,

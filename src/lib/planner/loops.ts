@@ -65,7 +65,10 @@ export class HttpLoopsClient implements LoopsClient {
       headers,
       body: JSON.stringify(body),
     })
-    if (res.status === 409) return
+    if (res.status === 409) {
+      console.warn(`[loops] ${method} ${path} returned 409 (duplicate idempotency key), treating as success`)
+      return
+    }
     if (!res.ok) {
       const text = await res.text().catch(() => '')
       throw new Error(`loops ${method} ${path} failed: ${res.status} ${text.slice(0, 300)}`)
