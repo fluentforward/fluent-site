@@ -196,7 +196,7 @@ function HomeProofCase() {
         <p className="mt-5 text-[1.5rem] font-semibold leading-tight tracking-[-0.025em]">
           A management insights agent for a UK legal services firm
         </p>
-        <dl className="ffh-case-grid">
+        <dl className="ffh-case-grid is-three">
           <div>
             <dt>The problem they brought</dt>
             <dd>
@@ -218,14 +218,6 @@ function HomeProofCase() {
             <dd>
               Built with their IT team inside their own Microsoft 365, using the data connections they
               already had. The agent, the data and the know-how stay with them.
-            </dd>
-          </div>
-          <div>
-            <dt>Where it is now</dt>
-            <dd>
-              Build started in November 2026. The agent is connected to their data and the first
-              reports are being built and tested with the team. We will add results here once they
-              have used it.
             </dd>
           </div>
         </dl>

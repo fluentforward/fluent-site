@@ -2430,6 +2430,11 @@
   .ffh-case-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .ffh-case-grid.is-three > div:last-child {
+    grid-column: 1 / -1;
+    max-width: min(100%, 52ch);
+  }
 }
 
 .ffh-case-grid dt {
