@@ -8,8 +8,8 @@ import { Header } from '@/components/layout/Header'
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || '/'
 
-  // Agent Planner and internal tools bring their own chrome; mockups are standalone previews.
-  if (pathname === '/agent-planner' || pathname.startsWith('/mockup') || pathname.startsWith('/internal')) {
+  // Agent Planner and internal tools bring their own chrome.
+  if (pathname === '/agent-planner' || pathname.startsWith('/internal')) {
     return children
   }
 

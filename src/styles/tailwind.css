@@ -251,22 +251,6 @@
     }
   }
 
-  .webinar-band {
-    background: var(--color-accent);
-    color: var(--color-ink);
-  }
-
-  .webinar-band::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      90deg,
-      transparent 0 119px,
-      rgba(0, 0, 0, 0.045) 119px 120px
-    );
-    pointer-events: none;
-  }
 
   .footer-wordmark {
     font-size: clamp(2.75rem, 12.2vw, 11.25rem);

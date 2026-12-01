@@ -8,9 +8,3 @@ export const site = {
   email: 'hello@fluentforward.com',
   privacyEmail: 'privacy@fluentforward.com',
 } as const
-
-/** Default CTA for shared sections that still accept a site-wide primary link. */
-export const primaryCta = {
-  label: 'Scope your agent',
-  href: '/contact',
-} as const

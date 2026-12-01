@@ -74,11 +74,6 @@ const nextConfig = {
       },
       { source: '/client-capacity', destination: '/', statusCode: 301 },
       { source: '/client-capacity/:path*', destination: '/', statusCode: 301 },
-      {
-        source: '/capacity-scaling-roadmap',
-        destination: '/contact',
-        statusCode: 301,
-      },
       { source: '/profit-constraint-score', destination: '/contact', statusCode: 301 },
       { source: '/profit-engine', destination: '/', statusCode: 308 },
       { source: '/profit-engine/:path*', destination: '/', statusCode: 308 },
@@ -90,6 +85,8 @@ const nextConfig = {
       { source: '/webinar/thanks', destination: '/', statusCode: 308 },
       { source: '/webinar/:path*', destination: '/', statusCode: 308 },
       { source: '/mockup/home', destination: '/', statusCode: 302 },
+      { source: '/mockup/motion', destination: '/', statusCode: 308 },
+      { source: '/mockup/:path*', destination: '/', statusCode: 308 },
       { source: '/about', destination: '/', statusCode: 301 },
       { source: '/about/:path*', destination: '/', statusCode: 301 },
     ]
