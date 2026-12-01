@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { partnerEnquiryTransactionalBody } from '../src/lib/partners/enquiry-loops.ts'
+import {
+  formatPartnerEnquirySubmittedAt,
+  partnerEnquiryTransactionalBody,
+} from '../src/lib/partners/enquiry-loops.ts'
 import {
   PARTNER_ENQUIRY_DEFAULT_NOTIFY_EMAIL,
   PARTNER_ENQUIRY_SEND_FAILURE_MESSAGE,
@@ -116,7 +119,14 @@ test('503 copy tells visitors to email hello without naming partner env gaps', (
   assert.doesNotMatch(PARTNER_ENQUIRY_SEND_FAILURE_MESSAGE, /not configured/i)
 })
 
-test('loops payload sets addToAudience false and reply-to data', () => {
+test('formats submittedAt in UK time for Loops', () => {
+  assert.equal(
+    formatPartnerEnquirySubmittedAt('2026-12-01T14:35:00.000Z'),
+    '1 December 2026, 14:35 (UK time)',
+  )
+})
+
+test('loops payload sets addToAudience false without summary field', () => {
   const enquiry = validatePartnerEnquiryBody(validBody(), NOW)
   assert.equal(enquiry.ok, true)
   if (!enquiry.ok) return
@@ -124,10 +134,11 @@ test('loops payload sets addToAudience false and reply-to data', () => {
     transactionalId: 'txn_partner',
     notifyEmail: 'matthew.todd@fluentforward.com',
     enquiry: enquiry.data,
-    submittedAtIso: '2026-12-01T12:00:00.000Z',
+    submittedAtIso: '2026-12-01T14:35:00.000Z',
   })
   assert.equal(payload.addToAudience, false)
   assert.equal(payload.email, 'matthew.todd@fluentforward.com')
   assert.equal(payload.dataVariables.replyToEmail, 'alex@examplefirm.co.uk')
-  assert.match(String(payload.dataVariables.summary), /Interest: Referral/)
+  assert.equal(payload.dataVariables.submittedAt, '1 December 2026, 14:35 (UK time)')
+  assert.equal('summary' in payload.dataVariables, false)
 })
