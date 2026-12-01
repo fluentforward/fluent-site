@@ -3,6 +3,7 @@ import {
   captureMarketingAttributionFromUrl,
 } from '@/lib/marketing-attribution'
 import type { StoredCookieConsent } from '@/lib/cookie-consent/types'
+import { applyGojiberryVisitorConsent } from '@/lib/vendors/gojiberry'
 import { vendorEnvIds } from '@/lib/vendors/env-ids'
 
 declare global {
@@ -185,4 +186,6 @@ export function applyVendorConsent(consent: StoredCookieConsent | null): void {
     }
     captureMarketingAttributionFromUrl()
   }
+
+  applyGojiberryVisitorConsent(consent)
 }
