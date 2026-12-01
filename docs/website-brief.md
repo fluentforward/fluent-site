@@ -209,7 +209,7 @@ Headlines use `text-balance` and are capped at about 22 to 32ch. Prose is capped
 - **Problem columns:** three numbered columns (01 Offers, 02 Demand, 03 Delivery) separated by hairlines.
 - **Numbered step list:** full-width rows with a hairline between each.
 - **Proof carousel:** a large lifted card with a mono sector tag, a huge headline, body, a quote block with a left rule, a "Read the proof →" link and arrow controls at the sides.
-- **Webinar band:** a light band with faint vertical rules every 120px (repeating gradient). The details sit in a right-hand table (Format, Hosted by, Date) above a full-width dark "Register free" button. The CSS also defines an orange variant (`.webinar-band` uses `bg-accent`).
+- **Webinar band (retired):** removed from the live homepage 12 Nov 2026; no longer in the codebase.
 - **Closing CTA:** a dark section with a soft orange radial glow (`section-ambient-dark`), an eyebrow, a huge headline with an accent phrase, and two buttons.
 - **Header:** sticky, `ink` at 72% opacity with a 24px backdrop blur. On the left is the logo, an orange chevron mark (clip-path polygon) plus "FluentForward" in Inter Tight bold at -0.03em. On the right are the nav links and an orange "Get your Profit Constraint Score" pill. "Resources" carries a small outlined "WEBINAR" mono chip.
 - **Footer:** dark. The email `hello@fluentforward.com` sits large and underlined. Three columns follow (The offer / Company / Legal) with mono uppercase column labels. Below is a giant ghost "FluentForward" wordmark in `#18181b`, then the copyright, "Registered in England and Wales." and "Cookie settings".
@@ -224,7 +224,7 @@ Headlines use `text-balance` and are capped at about 22 to 32ch. Prose is capped
 6. Who it is for on `paper`.
 7. How it works on `paper-2`.
 8. Proof on `paper`.
-9. The webinar band.
+9. ~~The webinar band.~~ (Retired.)
 10. The closing CTA on `ink`.
 11. The footer on `ink`.
 
@@ -291,8 +291,8 @@ In short, the page opens and closes dark, with alternating warm paper in between
 | `/ways-we-work` | 200 | Old model: on-ramp, Run, co-build modes, developer placement |
 | `/how-it-works` | 200 | Overlaps with the two pages above |
 | `/strategy-blueprints` | 200 | Blueprints on recurring problems (CRM, inbox and so on), labelled "Interaction insights" in the footer |
-| `/webinar` | 200 | Webinar registration (killed) |
-| `/review` | 200 | Post-webinar Constraint review booking |
+| `/webinar` | **Retired** → 308 to `/` | Webinar removed 12 Nov 2026; Demio code deleted from site repo |
+| `/review` | **Retired** → 308 to `/contact` | Post-webinar booking page removed |
 | `/contact` | 200 | Constraint review call booking |
 | `/privacy`, `/terms`, `/cookies` | 200 | Legal |
 | `/about` | 301 to `/` | |
@@ -327,8 +327,8 @@ In short, the page opens and closes dark, with alternating warm paper in between
 | `/client-capacity` | `/how-it-works` | Proposed (currently goes to `/profit-engine`, so avoid a redirect chain) |
 | `/profit-constraint-score` | `[TARGET: Matt to confirm, suggest /agent-planner]` | **Retired** |
 | `client.fluentforward.com/profit-constraint-score` | `[TARGET: Matt to confirm, suggest https://www.fluentforward.com/agent-planner]` | **Retired.** It lives in the portal app (Morgan), not the site repo. |
-| `/webinar` | `[TARGET: Matt to confirm, suggest /]` | **Retired** (webinar killed for now) |
-| `/review` | `[TARGET: Matt to confirm, suggest /contact]` | **Retired** (post-webinar booking page) |
+| `/webinar`, `/webinar/thanks`, `/webinar/:path*` | `/` | **Done** (308) |
+| `/review` | `/contact` | **Done** (308) |
 | `/#webinar`, `/#proof` | n/a | These are in-page anchors. Remove the links. `/proof` replaces `#proof`. |
 | `/about` | none | Stop redirecting it. It becomes a real page. |
 

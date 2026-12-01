@@ -148,7 +148,7 @@ export const terms = {
       heading: 'Engagements and fees',
       paragraphs: [
         'Nothing on this site is an offer capable of acceptance, and no engagement exists until both parties have signed an agreement setting out scope, fees and timescales.',
-        'For clarity, and consistent with what the site says: Profit Engine and any scoped build work are agreed in writing before they start. We do not bill by the hour. Fees are not published here because scope varies materially between clients.',
+        'For clarity, and consistent with what the site says: the 10-Day Agent Build, Agent Care and any other scoped work are agreed in writing before they start. We do not bill by the hour. Fees are not published here because scope varies materially between clients.',
       ],
     },
     {

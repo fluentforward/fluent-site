@@ -1,6 +1,12 @@
 import { readStoredConsent } from '@/lib/cookie-consent/storage'
 import { vendorEnvIds } from '@/lib/vendors/env-ids'
 
+declare global {
+  interface Window {
+    lintrk?: (action: string, data?: Record<string, unknown>) => void
+  }
+}
+
 export type PlannerAnalyticsEvent =
   | 'planner_start'
   | 'planner_follow_up'

@@ -1,12 +1,6 @@
-'use client'
-
 import Link from 'next/link'
-import {
-  useScoreMagnetAttributionClick,
-  useMarketingAttributedHref,
-} from '@/components/ui/attributed-href'
+
 import { cal, calConfigJson } from '@/content/cal'
-import { isCapacityScalingRoadmapMagnetUrl } from '@/content/board'
 import { buttonClasses, type ButtonVariant as Variant } from '@/components/ui/button-classes'
 
 type BaseProps = {
@@ -17,28 +11,6 @@ type BaseProps = {
 
 type LinkProps = BaseProps & { href: string; cal?: never; prefetch?: boolean }
 type CalProps = BaseProps & { href?: never; cal: true; prefetch?: never }
-
-function ExternalButton({
-  href,
-  classes,
-  children,
-}: {
-  href: string
-  classes: string
-  children: React.ReactNode
-}) {
-  const externalHref = useMarketingAttributedHref(href)
-  const onExternalClick = useScoreMagnetAttributionClick(href)
-  const attributionClick = isCapacityScalingRoadmapMagnetUrl(href)
-    ? onExternalClick
-    : undefined
-
-  return (
-    <a href={externalHref} className={classes} onClick={attributionClick}>
-      {children}
-    </a>
-  )
-}
 
 /** Renders an internal link, an external link, or a Cal.com popup trigger. */
 export function Button({
@@ -67,9 +39,9 @@ export function Button({
 
   if (/^(https?:|mailto:|tel:)/.test(href)) {
     return (
-      <ExternalButton href={href} classes={classes}>
+      <a href={href} className={classes}>
         {children}
-      </ExternalButton>
+      </a>
     )
   }
 
