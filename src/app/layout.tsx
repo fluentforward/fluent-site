@@ -5,6 +5,7 @@ import clsx from 'clsx'
 import { CalBookingInit } from '@/components/consent/CalBookingInit'
 import { CookieConsentProvider } from '@/components/consent/CookieConsentProvider'
 import { SiteChrome } from '@/components/layout/SiteChrome'
+import { GojiberryVisitorsHeadStub } from '@/components/vendors/GojiberryVisitorsHeadStub'
 import { site } from '@/content/site'
 
 import '@/styles/tailwind.css'
@@ -60,6 +61,9 @@ export default function RootLayout({
       lang="en-GB"
       className={clsx('h-full antialiased', interTight.variable, geistMono.variable)}
     >
+      <head>
+        <GojiberryVisitorsHeadStub />
+      </head>
       <body className="flex min-h-full flex-col bg-ink font-sans text-lede-dark">
         <CookieConsentProvider>
           <SiteChrome>{children}</SiteChrome>

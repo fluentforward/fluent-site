@@ -66,7 +66,7 @@ export const privacy = {
         'Our accountant and, where legally required, HMRC or another regulator.',
       ],
       after: [
-        'We do not sell personal information, and we do not share it with data brokers. Optional marketing tags, if you enable them, are listed in the cookie notice.',
+        'We do not sell personal information, and we do not share it with data brokers. Optional marketing tags (including Gojiberry website visitors, Meta and LinkedIn), if you enable them, are listed in the cookie notice.',
       ],
     },
     {

@@ -42,6 +42,14 @@ export const cookieInventory: CookieInventoryRow[] = [
     retention: 'Up to 2 years (Google default)',
   },
   {
+    name: 'Gojiberry website visitors (wv.js)',
+    type: 'Third-party script',
+    category: 'Marketing',
+    purpose:
+      'Identifies visiting companies for B2B marketing insight when marketing cookies are enabled. The script loads only after you grant marketing; tracking starts when init() runs.',
+    retention: 'See Gojiberry’s documentation',
+  },
+  {
     name: 'Meta Pixel (fbevents.js)',
     type: 'Third-party script',
     category: 'Marketing',
@@ -91,7 +99,7 @@ export const cookieInventory: CookieInventoryRow[] = [
 
 export const cookiesPage = {
   title: 'Cookie notice',
-  lastUpdated: 'November 2026',
+  lastUpdated: 'December 2026',
   intro:
     'This notice lists the cookies, browser storage and third-party scripts used on fluentforward.com, and how you can control optional ones.',
   policyVersionLabel: `Policy version ${COOKIE_POLICY_VERSION}`,

@@ -85,7 +85,7 @@ export function CookieConsentModal({
           <CookieToggle
             id="cookie-toggle-marketing"
             label="Marketing"
-            description="Supports measurement and retargeting (Meta and LinkedIn) and related browser storage."
+            description="Supports measurement, retargeting and company identification (Gojiberry, Meta and LinkedIn) and related browser storage."
             checked={marketing}
             onChange={onMarketingChange}
           />
