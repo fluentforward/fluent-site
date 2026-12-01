@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import { ScopeLink } from '@/components/booking/ScopeLink'
 import { buttonClasses } from '@/components/ui/button-classes'
 import { Container } from '@/components/ui/Container'
@@ -17,9 +19,9 @@ export default function NotFound() {
         </Lede>
         <div className="mt-9 flex flex-wrap gap-4">
           <ScopeLink className={buttonClasses('primary')}>Scope your agent</ScopeLink>
-          <ScopeLink className={buttonClasses('ghost')} href="/">
+          <Link href="/" className={buttonClasses('ghost')} prefetch={false}>
             Back to home
-          </ScopeLink>
+          </Link>
         </div>
       </div>
     </Container>
