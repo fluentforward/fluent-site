@@ -1,7 +1,7 @@
 import { type Metadata } from 'next'
 
 import { PartnerEnquiryForm } from '@/components/partners/PartnerEnquiryForm'
-import { FaqSection } from '@/components/sections/FaqSection'
+import { PartnersFaqSection } from '@/components/partners/PartnersFaqSection'
 import { Card } from '@/components/ui/Card'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { AccentPhrase, Heading, Lede } from '@/components/ui/Heading'
@@ -29,14 +29,6 @@ export const metadata: Metadata = {
   twitter: { title, description },
 }
 
-const faqContent = {
-  eyebrow: partnersFaq.eyebrow,
-  heading: partnersFaq.heading,
-  items: partnersFaq.items.map((item) => ({
-    question: item.question,
-    answer: item.answer,
-  })),
-}
 
 export default function PartnersPage() {
   return (
@@ -182,7 +174,11 @@ export default function PartnersPage() {
         </div>
       </Section>
 
-      <FaqSection content={faqContent} size="compact" />
+      <PartnersFaqSection
+        eyebrow={partnersFaq.eyebrow}
+        heading={partnersFaq.heading}
+        items={partnersFaq.items}
+      />
 
       <Section tone="muted" border id="partner-enquiry" size="compact">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">

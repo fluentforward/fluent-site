@@ -1,4 +1,7 @@
-import { Button } from '@/components/ui/Button'
+import Link from 'next/link'
+
+import { ScopeLink } from '@/components/booking/ScopeLink'
+import { buttonClasses } from '@/components/ui/button-classes'
 import { Container } from '@/components/ui/Container'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Heading, Lede } from '@/components/ui/Heading'
@@ -12,15 +15,13 @@ export default function NotFound() {
           That page is not here.
         </Heading>
         <Lede tone="dark" className="mt-6">
-          It may have moved, or it may never have existed. Start with Profit
-          Engine, Ways we work, or a way to reach us.
+          It may have moved, or it may never have existed. Start from home or book a scoping call.
         </Lede>
         <div className="mt-9 flex flex-wrap gap-4">
-          <Button href="/profit-engine">Profit Engine</Button>
-          <Button href="/ways-we-work">Ways we work</Button>
-          <Button href="/" variant="ghost">
+          <ScopeLink className={buttonClasses('primary')}>Scope your agent</ScopeLink>
+          <Link href="/" className={buttonClasses('ghost')} prefetch={false}>
             Back to home
-          </Button>
+          </Link>
         </div>
       </div>
     </Container>
