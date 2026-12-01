@@ -10,6 +10,7 @@ import {
   validatePartnerEnquiryBody,
 } from '@/lib/partners/enquiry-validate'
 import { loopsClientFromEnv } from '@/lib/planner/loops'
+import { logPartnerLoopsSendFailure } from '@/lib/partners/loops-error-log'
 import { assertPartnerEnquiryRate } from '@/lib/partners/rate-limit'
 
 function idempotencyKey(input: { email: string; company: string; loadedAt: number }): string {
@@ -17,12 +18,6 @@ function idempotencyKey(input: { email: string; company: string; loadedAt: numbe
     .update(`${input.email}:${input.company}:${input.loadedAt}`)
     .digest('hex')
     .slice(0, 40)
-}
-
-function logLoopsSendFailure(error: unknown): void {
-  const message = error instanceof Error ? error.message : ''
-  const status = /failed: (\d{3})\b/.exec(message)?.[1]
-  console.error('[partners/enquiry] loops send failed', status ? `status=${status}` : 'status=unknown')
 }
 
 export async function POST(request: Request) {
@@ -82,7 +77,7 @@ export async function POST(request: Request) {
       }),
     )
   } catch (error) {
-    logLoopsSendFailure(error)
+    logPartnerLoopsSendFailure(error)
     return NextResponse.json(
       {
         ok: false,

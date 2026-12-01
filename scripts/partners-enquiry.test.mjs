@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
+import { logPartnerLoopsSendFailure } from '../src/lib/partners/loops-error-log.ts'
 import {
   formatPartnerEnquirySubmittedAt,
+  loopsDataVariable,
   partnerEnquiryTransactionalBody,
 } from '../src/lib/partners/enquiry-loops.ts'
 import {
@@ -124,6 +126,61 @@ test('formats submittedAt in UK time for Loops', () => {
     formatPartnerEnquirySubmittedAt('2026-12-01T14:35:00.000Z'),
     '1 December 2026, 14:35 (UK time)',
   )
+})
+
+test('loopsDataVariable falls back when empty', () => {
+  assert.equal(loopsDataVariable(''), 'Not provided')
+  assert.equal(loopsDataVariable('  '), 'Not provided')
+  assert.equal(loopsDataVariable('Referral'), 'Referral')
+})
+
+test('loops payload dataVariables are all non-empty strings', () => {
+  const enquiry = validatePartnerEnquiryBody(
+    validBody({
+      phone: '',
+      website: '',
+      firmDescription: ' ',
+      message: ' ',
+    }),
+    NOW,
+  )
+  assert.equal(enquiry.ok, false)
+})
+
+test('loops payload uses Not provided for optional empty fields when valid', () => {
+  const enquiry = validatePartnerEnquiryBody(validBody({ phone: '', website: '' }), NOW)
+  assert.equal(enquiry.ok, true)
+  if (!enquiry.ok) return
+  const payload = partnerEnquiryTransactionalBody({
+    transactionalId: 'txn_partner',
+    notifyEmail: 'matthew.todd@fluentforward.com',
+    enquiry: enquiry.data,
+    submittedAtIso: '2026-12-01T14:35:00.000Z',
+  })
+  for (const value of Object.values(payload.dataVariables)) {
+    assert.equal(typeof value, 'string')
+    assert.ok(value.trim().length > 0)
+  }
+  assert.equal(payload.dataVariables.phone, 'Not provided')
+  assert.equal(payload.dataVariables.website, 'Not provided')
+})
+
+test('logPartnerLoopsSendFailure strips emails from Loops JSON message', () => {
+  const logs = []
+  const original = console.error
+  console.error = (...args) => logs.push(args.join(' '))
+  try {
+    logPartnerLoopsSendFailure(
+      new Error(
+        'loops POST /v1/transactional failed: 400 {"message":"Missing variable for lead@test.com"}',
+      ),
+    )
+    assert.match(logs[0], /status=400/)
+    assert.match(logs[0], /detail=/)
+    assert.doesNotMatch(logs[0], /lead@test\.com/)
+  } finally {
+    console.error = original
+  }
 })
 
 test('loops payload sets addToAudience false without summary field', () => {
