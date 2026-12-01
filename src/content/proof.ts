@@ -2,7 +2,7 @@ export const proofSection = {
   eyebrow: 'Proof: a real engagement',
   heading: 'Judgement before build.',
   lede:
-    'We do not start by picking a tool. We start with how the work actually moves, then build only what the constraint needs. Anonymised outcomes only. No numbers we cannot stand behind.',
+    'We scope from how the work actually runs, then build only what the job needs. Anonymised outcomes only. No numbers we cannot stand behind.',
 }
 
 export type ProofPack = {
@@ -42,7 +42,7 @@ export const proofPacks: readonly ProofPack[] = [
     homeFounderLine:
       'The founders stopped stretching a prototype around the product they needed and moved to a stack their firm owns.',
     summary:
-      'Founders of a mental health platform replaced a brittle first stack with a product that could match, meet, take payment, and partner, and raise.',
+      'Founders of a mental health platform replaced a brittle first stack with a product that could match, meet, take payment, and support partners.',
     ctaLabel: 'Read the proof',
     href: '/proof/healthcare.pdf',
   },

@@ -1,6 +1,3 @@
-import { scoreCta } from '@/content/board'
-import { howItWorksPath } from '@/content/routes'
-
 export const site = {
   name: 'FluentForward',
   legalName: 'FluentForward Limited',
@@ -12,43 +9,8 @@ export const site = {
   privacyEmail: 'privacy@fluentforward.com',
 } as const
 
-export const nav = [
-  { label: 'Ways we work', href: '/ways-we-work' },
-  { label: 'How it works', href: howItWorksPath },
-  { label: 'Proof', href: '/#proof' },
-  { label: 'Resources', href: '/strategy-blueprints' },
-] as const
-
-export const footerNav = {
-  offer: {
-    title: 'The offer',
-    links: [
-      { label: 'Profit Engine', href: '/profit-engine' },
-      { label: 'Ways we work', href: '/ways-we-work' },
-      { label: 'How it works', href: howItWorksPath },
-      { label: 'Profit Constraint Score', href: scoreCta.href },
-      { label: 'Common questions', href: '/ways-we-work#faq' },
-    ],
-  },
-  company: {
-    title: 'Company',
-    links: [
-      { label: 'Interaction insights', href: '/strategy-blueprints' },
-      { label: 'Constraint review', href: '/review' },
-      { label: 'Contact', href: '/contact' },
-    ],
-  },
-  legal: {
-    title: 'Legal',
-    links: [
-      { label: 'Privacy', href: '/privacy' },
-      { label: 'Terms', href: '/terms' },
-      { label: 'Cookies', href: '/cookies' },
-    ],
-  },
-} as const
-
+/** Default CTA for shared sections that still accept a site-wide primary link. */
 export const primaryCta = {
-  label: scoreCta.label,
-  href: scoreCta.href,
+  label: 'Scope your agent',
+  href: '/contact',
 } as const
