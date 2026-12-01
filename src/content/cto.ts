@@ -1,7 +1,7 @@
 export const ctoPageMeta = {
   title: 'Fractional AI-led CTO | FluentForward',
   description:
-    'Senior AI-led technical leadership for founders and teams who already have developers. Matt Todd leads your people on architecture, AI direction and delivery, not as extra dev capacity.',
+    'FluentForward\'s Fractional AI-led CTO is a company-to-company managed service: roadmaps, architecture reviews, leadership reports and decision guidance for teams who already have developers.',
 } as const
 
 export const ctoCalUrl = 'https://cal.com/matthew-todd' as const
@@ -9,17 +9,17 @@ export const ctoCalUrl = 'https://cal.com/matthew-todd' as const
 export const ctoHero = {
   eyebrow: 'Fractional CTO',
   lede:
-    'Matt Todd acts as your senior AI adviser and technical lead. He works with your existing developers on architecture, priorities and AI direction. This is leadership for your team, not additional delivery capacity.',
+    'A company-to-company managed service from FluentForward. A senior FluentForward AI adviser leads technical direction through agreed deliverables: sessions, reviews, roadmaps and reports. We advise alongside your developers. This is not additional dev capacity.',
 } as const
 
 export const ctoAudience = {
   eyebrow: 'Who it is for',
-  heading: 'Founders and leaders with developers who need a steady technical head.',
+  heading: 'Founders and leaders with developers who need clear technical direction.',
   goodFit: [
-    'You have in-house or contracted developers and need clear technical direction.',
-    'AI and automation are on the roadmap but no one owns architecture and trade-offs day to day.',
-    'You want a senior voice in hiring, vendors and build-vs-buy without hiring a full-time CTO.',
-    'You value fast, written async guidance alongside focused live sessions.',
+    'You have in-house or contracted developers and need architecture and prioritisation support.',
+    'AI and automation are on the roadmap but no one owns trade-offs and a written plan day to day.',
+    'You want structured guidance on hiring, vendors and build-vs-buy without a full-time CTO hire.',
+    'You value defined deliverables: live sessions, written reviews and a refreshed roadmap.',
   ],
   lessSuited: [
     'You need extra developers to ship features (see the 10-Day Agent Build for scoped agent delivery).',
@@ -44,12 +44,12 @@ export const ctoTiers: readonly CtoTier[] = [
     name: 'CTO Advisory',
     price: '£4,000',
     priceNote: 'per month plus VAT',
-    summary: 'Weekly technical leadership and batched reviews for a lean team.',
+    summary: 'Weekly leadership session and batched reviews for a lean engineering setup.',
     features: [
-      'One tech-lead session each week',
+      'One scheduled tech-lead session each week',
       'Batched architecture and code-direction reviews',
       '90-day AI and tech roadmap, refreshed monthly',
-      'Async replies by the next working day',
+      'Async written guidance by the next working day',
     ],
   },
   {
@@ -57,28 +57,28 @@ export const ctoTiers: readonly CtoTier[] = [
     name: 'CTO Partner',
     price: '£7,500',
     priceNote: 'per month plus VAT',
-    summary: 'Deeper embedding for faster decisions and executive visibility.',
+    summary: 'Higher cadence, richer reporting and faster written turnaround.',
     premium: true,
     features: [
       'Everything in CTO Advisory',
-      'Two tech-lead sessions each week',
-      'Sprint and backlog direction with your leads',
-      'Input on hiring and vendor decisions',
+      'Two scheduled tech-lead sessions each week',
+      'Sprint and backlog direction: written reviews and recommendations',
+      'Guidance on hiring and vendor decisions',
       'Monthly leadership report',
-      'Same-day replies for urgent items',
+      'Same-day written replies for urgent items',
     ],
   },
 ] as const
 
 export const ctoTierCompare = {
   eyebrow: 'Advisory vs Partner',
-  heading: 'Same senior lead. Different depth and cadence.',
+  heading: 'Same service. More deliverables on Partner.',
   rows: [
     { label: 'Live tech-lead sessions', advisory: '1 per week', partner: '2 per week' },
     { label: 'Architecture and code-direction reviews', advisory: 'Batched', partner: 'Batched, higher priority' },
     { label: '90-day AI and tech roadmap', advisory: 'Refreshed monthly', partner: 'Refreshed monthly' },
-    { label: 'Sprint and backlog direction', advisory: 'Light touch', partner: 'Regular, with your leads' },
-    { label: 'Hiring and vendor input', advisory: 'On request', partner: 'Ongoing' },
+    { label: 'Sprint and backlog direction', advisory: 'Light touch', partner: 'Regular written guidance' },
+    { label: 'Hiring and vendor guidance', advisory: 'On request', partner: 'Ongoing' },
     { label: 'Leadership report', advisory: 'Not included', partner: 'Monthly' },
     { label: 'Async response time', advisory: 'Next working day', partner: 'Same day for urgent items' },
   ],
@@ -86,15 +86,15 @@ export const ctoTierCompare = {
 
 export const ctoModelCompare = {
   eyebrow: 'How it compares',
-  heading: 'Fractional CTO vs other ways to get technical leadership.',
+  heading: 'Managed service vs other ways to get technical leadership.',
   intro:
     'Qualitative differences only. Your context, team size and risk tolerance decide what fits.',
-  columns: ['Fractional CTO', 'Full-time hire', 'Contractor or agency'] as const,
+  columns: ['FluentForward managed service', 'Full-time hire', 'Contractor or agency'] as const,
   rows: [
     {
       label: 'Primary role',
       values: [
-        'Leads your developers and sets direction',
+        'Defined leadership deliverables: roadmap, reviews, reports, decision guidance',
         'Employed executive owning the function',
         'Delivers scoped work or staff augmentation',
       ],
@@ -102,7 +102,7 @@ export const ctoModelCompare = {
     {
       label: 'Relationship',
       values: [
-        'Ongoing advisory retainer with Matt Todd',
+        'Company-to-company monthly service agreement with FluentForward',
         'Employment contract, benefits and management load',
         'Statement of work, time box or ticket queue',
       ],
@@ -110,15 +110,15 @@ export const ctoModelCompare = {
     {
       label: 'Best when',
       values: [
-        'You have developers and need senior judgment without a full exec hire',
-        'Volume and risk justify a permanent seat at the top table',
-        'You need hands to build, not someone to steer your team',
+        'You have developers and want senior judgment as a managed service, not a personal hire',
+        'Volume and risk justify a permanent executive seat',
+        'You need hands to build, not a supplier-owned leadership cadence',
       ],
     },
     {
       label: 'Continuity',
       values: [
-        'Stable cadence; roadmap and context carry month to month',
+        'Deliverables repeat each month; roadmap and reports carry context forward',
         'High if the hire stays; painful if they leave',
         'Depends on individuals assigned; context may reset each engagement',
       ],
@@ -126,7 +126,7 @@ export const ctoModelCompare = {
     {
       label: 'AI and agent direction',
       values: [
-        'Core focus alongside architecture and delivery habits',
+        'Core focus in roadmap, reviews and reports alongside architecture',
         'Varies with the individual you hire',
         'Usually implementation-led unless scoped explicitly',
       ],
@@ -136,23 +136,23 @@ export const ctoModelCompare = {
 
 export const ctoHowItWorks = {
   eyebrow: 'How it works',
-  heading: 'From fit call to steady leadership in four steps.',
+  heading: 'From fit call to monthly deliverables in four steps.',
   steps: [
     {
       title: 'Book a call',
-      body: 'We talk through your team, stack and what you need from technical leadership. No obligation.',
+      body: 'We talk through your stack, delivery setup and whether the managed service fits. No obligation.',
     },
     {
       title: 'Choose a tier',
-      body: 'Advisory or Partner, based on cadence and how embedded you want the lead to be.',
+      body: 'Advisory or Partner, based on the cadence and depth of deliverables you need.',
     },
     {
       title: 'Kick off',
-      body: 'Matt joins your existing channels, reviews the codebase and roadmap, and agrees priorities for the first 90 days.',
+      body: 'FluentForward agrees channels for sessions and written work, reviews material you share, and publishes the first 90-day roadmap.',
     },
     {
-      title: 'Lead month to month',
-      body: 'Sessions, reviews and async guidance continue on the tier rhythm. The roadmap refreshes monthly.',
+      title: 'Deliver month to month',
+      body: 'Scheduled sessions, batched reviews, async guidance and roadmap refresh follow the tier you chose.',
     },
   ],
 } as const
@@ -180,34 +180,34 @@ export const ctoFaq = {
   heading: 'Common questions.',
   items: [
     {
-      question: 'Does Matt write code in our repositories?',
+      question: 'Who delivers the service?',
       answer:
-        'The offer is leadership and direction for your developers. Matt reviews architecture and code paths and may sketch approaches, but he is not hired as extra delivery capacity.',
+        'A senior FluentForward AI adviser, led by FluentForward. We assign the right person for your context and may bring in specialists where needed. Delivery stays with FluentForward throughout.',
+    },
+    {
+      question: 'Does FluentForward write code in our repositories?',
+      answer:
+        'No. The service is leadership deliverables: direction, reviews, roadmaps and reports. We may reference code and architecture you share, but we are not hired as extra delivery capacity.',
     },
     {
       question: 'How is this different from a consultancy project?',
       answer:
-        'It is a monthly leadership retainer with a regular session rhythm and async channel, not a fixed-scope document or build phase.',
+        'It is a monthly managed service with a fixed set of deliverables and a published session rhythm, not a one-off document or build phase.',
     },
     {
       question: 'Can we switch between Advisory and Partner?',
       answer:
-        'Yes, with one month\'s notice from either tier. Many teams start on Advisory and move up when they want more cadence.',
+        'Yes, with one month\'s notice from either tier.',
     },
     {
       question: 'What tools and stacks do you work with?',
       answer:
-        'Matt works with your existing stack and SDLC. The focus is judgment, prioritisation and AI direction, not mandating a greenfield platform.',
+        'We work with the stack and SDLC you already use. The focus is judgment, prioritisation and AI direction in our deliverables, not mandating a greenfield platform.',
     },
     {
       question: 'Is this the same as Agent Care?',
       answer:
-        'No. Agent Care looks after live agents FluentForward has built for you. Fractional CTO leads your own engineering team. The two can coexist if you use both offers.',
-    },
-    {
-      question: 'Who is Matt Todd?',
-      answer:
-        'Matt is FluentForward\'s founder and senior AI adviser. He has spent years helping UK services firms and product teams ship reliable software and practical AI, and he leads client developers rather than replacing them.',
+        'No. Agent Care looks after live agents FluentForward has built for you. Fractional AI-led CTO is a separate managed service for technical direction alongside your own developers. The two can coexist if you use both offers.',
     },
   ],
 } as const
@@ -216,6 +216,6 @@ export const ctoCta = {
   eyebrow: 'Next step',
   heading: 'Book a call to see if fractional CTO fits.',
   lede:
-    'A short conversation on your team, goals and tier fit. No pitch deck required.',
+    'A short conversation on your goals and tier fit. No pitch deck required.',
   button: 'Book a call',
 } as const
