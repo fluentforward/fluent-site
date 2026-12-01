@@ -9,7 +9,7 @@ export const ctoCalUrl = 'https://cal.com/matthew-todd' as const
 export const ctoHero = {
   eyebrow: 'Fractional CTO',
   lede:
-    'A company-to-company managed service from FluentForward. A senior FluentForward AI adviser leads technical direction through agreed deliverables: sessions, reviews, roadmaps and reports. We advise alongside your developers. This is not additional dev capacity.',
+    'A company-to-company managed service from FluentForward. A senior FluentForward AI adviser sets technical direction through agreed deliverables: sessions, reviews, roadmaps and reports. FluentForward works with your developers on architecture, priorities and AI direction. This is not additional dev capacity.',
 } as const
 
 export const ctoAudience = {
@@ -17,7 +17,7 @@ export const ctoAudience = {
   heading: 'Founders and leaders with developers who need clear technical direction.',
   goodFit: [
     'You have in-house or contracted developers and need architecture and prioritisation support.',
-    'AI and automation are on the roadmap but no one owns trade-offs and a written plan day to day.',
+    'AI and automation are on the roadmap but no one owns trade-offs and a written plan ongoing.',
     'You want structured guidance on hiring, vendors and build-vs-buy without a full-time CTO hire.',
     'You value defined deliverables: live sessions, written reviews and a refreshed roadmap.',
   ],
@@ -47,9 +47,10 @@ export const ctoTiers: readonly CtoTier[] = [
     summary: 'Weekly leadership session and batched reviews for a lean engineering setup.',
     features: [
       'One scheduled tech-lead session each week',
+      'Shared Teams or Slack channel for developer questions; replies by the next working day, batched where sensible',
       'Batched architecture and code-direction reviews',
       '90-day AI and tech roadmap, refreshed monthly',
-      'Async written guidance by the next working day',
+      'Working hours only; advice, direction and review, not writing or shipping code',
     ],
   },
   {
@@ -61,11 +62,12 @@ export const ctoTiers: readonly CtoTier[] = [
     premium: true,
     features: [
       'Everything in CTO Advisory',
-      'Two scheduled tech-lead sessions each week',
+      'Two scheduled tech-lead sessions each week; short ad-hoc calls count within these, not on top',
+      'Shared channel: same-day replies on urgent blockers; other developer questions by the next working day',
       'Sprint and backlog direction: written reviews and recommendations',
-      'Guidance on hiring and vendor decisions',
+      'Advises on hiring and vendor decisions',
       'Monthly leadership report',
-      'Same-day written replies for urgent items',
+      'Working hours only; advice, direction and review, not writing or shipping code',
     ],
   },
 ] as const
@@ -75,12 +77,31 @@ export const ctoTierCompare = {
   heading: 'Same service. More deliverables on Partner.',
   rows: [
     { label: 'Live tech-lead sessions', advisory: '1 per week', partner: '2 per week' },
+    {
+      label: 'Shared Teams or Slack channel (developers)',
+      advisory: 'Included',
+      partner: 'Included',
+    },
+    {
+      label: 'Developer questions in channel',
+      advisory: 'Next working day; batched where sensible',
+      partner: 'Urgent blockers same working day; others next working day',
+    },
+    {
+      label: 'Short ad-hoc calls',
+      advisory: 'Within the weekly session',
+      partner: 'Within the two weekly sessions, not on top',
+    },
     { label: 'Architecture and code-direction reviews', advisory: 'Batched', partner: 'Batched, higher priority' },
     { label: '90-day AI and tech roadmap', advisory: 'Refreshed monthly', partner: 'Refreshed monthly' },
     { label: 'Sprint and backlog direction', advisory: 'Light touch', partner: 'Regular written guidance' },
-    { label: 'Hiring and vendor guidance', advisory: 'On request', partner: 'Ongoing' },
+    { label: 'Hiring and vendor decisions', advisory: 'On request', partner: 'Ongoing advisory input' },
     { label: 'Leadership report', advisory: 'Not included', partner: 'Monthly' },
-    { label: 'Async response time', advisory: 'Next working day', partner: 'Same day for urgent items' },
+    {
+      label: 'Scope in channel and sessions',
+      advisory: 'Working hours; advice, direction and review only',
+      partner: 'Working hours; advice, direction and review only',
+    },
   ],
 } as const
 
@@ -148,11 +169,11 @@ export const ctoHowItWorks = {
     },
     {
       title: 'Kick off',
-      body: 'FluentForward agrees channels for sessions and written work, reviews material you share, and publishes the first 90-day roadmap.',
+      body: 'FluentForward agrees session timing and a shared Teams or Slack channel, reviews material you share, and publishes the first 90-day roadmap.',
     },
     {
       title: 'Deliver month to month',
-      body: 'Scheduled sessions, batched reviews, async guidance and roadmap refresh follow the tier you chose.',
+      body: 'Scheduled sessions, shared-channel replies, batched reviews and monthly roadmap refresh follow the tier you chose.',
     },
   ],
 } as const
@@ -163,7 +184,8 @@ export const ctoTerms = {
   items: [
     '3-month initial term, then one month\'s notice.',
     'Billed monthly in advance.',
-    'No on-call or out-of-hours work.',
+    'Working hours only; no on-call or out-of-hours work.',
+    'Shared Teams or Slack channel included on both tiers; advice, direction and review only, not writing or shipping code in your repositories.',
     'Prices shown plus VAT.',
   ],
 } as const
@@ -182,12 +204,12 @@ export const ctoFaq = {
     {
       question: 'Who delivers the service?',
       answer:
-        'A senior FluentForward AI adviser, led by FluentForward. We assign the right person for your context and may bring in specialists where needed. Delivery stays with FluentForward throughout.',
+        'A senior FluentForward AI adviser, as a FluentForward company-to-company managed service.',
     },
     {
       question: 'Does FluentForward write code in our repositories?',
       answer:
-        'No. The service is leadership deliverables: direction, reviews, roadmaps and reports. We may reference code and architecture you share, but we are not hired as extra delivery capacity.',
+        'No. Deliverables are direction, reviews, roadmaps and reports, including guidance in your shared Teams or Slack channel. FluentForward does not write or ship production code in your repositories.',
     },
     {
       question: 'How is this different from a consultancy project?',
