@@ -3,7 +3,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import clsx from 'clsx'
 
-import { Button } from '@/components/ui/Button'
 import { partnersEnquiry } from '@/content/partners'
 import { site } from '@/content/site'
 import { trackPartnerEnquirySubmitted } from '@/lib/vendors/track-partners'
