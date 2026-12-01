@@ -7,7 +7,7 @@ export const partnersPageMeta = {
 export const partnersHero = {
   eyebrow: 'Partner programme',
   lede:
-    'For UK accountants, agencies, consultancies and advisors whose clients ask about AI agents. We become your AI agent capability so you can say yes, look good, and keep the relationship.',
+    'For UK accountants, agencies, consultancies and advisers whose clients ask about AI agents. We become your AI agent capability so you can say yes, look good, and keep the relationship.',
 } as const
 
 export const partnersWhy = {

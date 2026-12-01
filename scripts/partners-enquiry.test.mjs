@@ -2,7 +2,14 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import { partnerEnquiryTransactionalBody } from '../src/lib/partners/enquiry-loops.ts'
-import { validatePartnerEnquiryBody } from '../src/lib/partners/enquiry-validate.ts'
+import {
+  PARTNER_ENQUIRY_DEFAULT_NOTIFY_EMAIL,
+  PARTNER_ENQUIRY_SEND_FAILURE_MESSAGE,
+  partnerEnquiryConfigured,
+  partnerEnquiryFieldLimits,
+  partnerEnquiryNotifyEmail,
+  validatePartnerEnquiryBody,
+} from '../src/lib/partners/enquiry-validate.ts'
 
 const NOW = 1_700_000_000_000
 
@@ -32,11 +39,32 @@ test('accepts a valid partner enquiry', () => {
   }
 })
 
-test('rejects submissions that are too fast', () => {
+test('rejects submissions that are too fast with form-level error', () => {
   const result = validatePartnerEnquiryBody(validBody({ formLoadedAt: NOW - 500 }), NOW)
   assert.equal(result.ok, false)
   if (!result.ok && 'errors' in result) {
     assert.match(result.errors.form, /moment/)
+    assert.equal(result.status, 400)
+  }
+})
+
+test('rejects missing formLoadedAt with form-level error', () => {
+  const result = validatePartnerEnquiryBody(validBody({ formLoadedAt: '' }), NOW)
+  assert.equal(result.ok, false)
+  if (!result.ok && 'errors' in result) {
+    assert.match(result.errors.form, /verified/)
+    assert.equal(result.status, 400)
+  }
+})
+
+test('rejects expired form sessions', () => {
+  const result = validatePartnerEnquiryBody(
+    validBody({ formLoadedAt: NOW - 3 * 60 * 60 * 1000 }),
+    NOW,
+  )
+  assert.equal(result.ok, false)
+  if (!result.ok && 'errors' in result) {
+    assert.match(result.errors.form, /expired/)
   }
 })
 
@@ -48,7 +76,47 @@ test('honeypot returns a silent reject marker', () => {
   }
 })
 
-test('loops payload includes reply-to data and summary', () => {
+test('trims values to field length limits', () => {
+  const longName = 'n'.repeat(partnerEnquiryFieldLimits.name + 50)
+  const result = validatePartnerEnquiryBody(validBody({ name: longName }), NOW)
+  assert.equal(result.ok, true)
+  if (result.ok) {
+    assert.equal(result.data.name.length, partnerEnquiryFieldLimits.name)
+  }
+})
+
+test('partnerEnquiryConfigured needs Loops key and template only', () => {
+  const prevKey = process.env.LOOPS_API_KEY
+  const prevTxn = process.env.LOOPS_PARTNER_ENQUIRY_TRANSACTIONAL_ID
+  const prevNotify = process.env.PARTNER_ENQUIRY_NOTIFY_EMAIL
+
+  delete process.env.LOOPS_API_KEY
+  delete process.env.LOOPS_PARTNER_ENQUIRY_TRANSACTIONAL_ID
+  delete process.env.PARTNER_ENQUIRY_NOTIFY_EMAIL
+  assert.equal(partnerEnquiryConfigured(), false)
+
+  process.env.LOOPS_API_KEY = 'test-key'
+  process.env.LOOPS_PARTNER_ENQUIRY_TRANSACTIONAL_ID = 'txn_test'
+  assert.equal(partnerEnquiryConfigured(), true)
+  assert.equal(partnerEnquiryNotifyEmail(), PARTNER_ENQUIRY_DEFAULT_NOTIFY_EMAIL)
+
+  process.env.PARTNER_ENQUIRY_NOTIFY_EMAIL = 'custom@fluentforward.com'
+  assert.equal(partnerEnquiryNotifyEmail(), 'custom@fluentforward.com')
+
+  if (prevKey === undefined) delete process.env.LOOPS_API_KEY
+  else process.env.LOOPS_API_KEY = prevKey
+  if (prevTxn === undefined) delete process.env.LOOPS_PARTNER_ENQUIRY_TRANSACTIONAL_ID
+  else process.env.LOOPS_PARTNER_ENQUIRY_TRANSACTIONAL_ID = prevTxn
+  if (prevNotify === undefined) delete process.env.PARTNER_ENQUIRY_NOTIFY_EMAIL
+  else process.env.PARTNER_ENQUIRY_NOTIFY_EMAIL = prevNotify
+})
+
+test('503 copy tells visitors to email hello without naming partner env gaps', () => {
+  assert.match(PARTNER_ENQUIRY_SEND_FAILURE_MESSAGE, /hello@fluentforward\.com/)
+  assert.doesNotMatch(PARTNER_ENQUIRY_SEND_FAILURE_MESSAGE, /not configured/i)
+})
+
+test('loops payload sets addToAudience false and reply-to data', () => {
   const enquiry = validatePartnerEnquiryBody(validBody(), NOW)
   assert.equal(enquiry.ok, true)
   if (!enquiry.ok) return
@@ -58,6 +126,7 @@ test('loops payload includes reply-to data and summary', () => {
     enquiry: enquiry.data,
     submittedAtIso: '2026-12-01T12:00:00.000Z',
   })
+  assert.equal(payload.addToAudience, false)
   assert.equal(payload.email, 'matthew.todd@fluentforward.com')
   assert.equal(payload.dataVariables.replyToEmail, 'alex@examplefirm.co.uk')
   assert.match(String(payload.dataVariables.summary), /Interest: Referral/)

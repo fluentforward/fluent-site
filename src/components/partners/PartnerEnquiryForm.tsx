@@ -1,15 +1,28 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 
 import { partnersEnquiry } from '@/content/partners'
 import { site } from '@/content/site'
+import { PARTNER_ENQUIRY_SEND_FAILURE_MESSAGE } from '@/lib/partners/enquiry-validate'
 import { trackPartnerEnquirySubmitted } from '@/lib/vendors/track-partners'
 
 type FieldErrors = Record<string, string>
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error'
+
+const FIELD_FOCUS_ORDER = [
+  'name',
+  'email',
+  'phone',
+  'company',
+  'website',
+  'firmDescription',
+  'clientBase',
+  'interest',
+  'message',
+] as const
 
 const inputClass =
   'mt-2 w-full rounded-[14px] border border-line bg-white px-4 py-3 text-[0.9375rem] text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-mist focus-visible:border-ink focus-visible:ring-2 focus-visible:ring-steel-soft'
@@ -17,28 +30,79 @@ const inputClass =
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null
   return (
-    <p id={id} role="alert" className="mt-2 text-sm text-accent">
+    <p id={id} role="alert" className="mt-2 text-sm text-ink">
       {message}
     </p>
+  )
+}
+
+function RequiredHint() {
+  return (
+    <span className="font-normal normal-case tracking-normal text-slate"> (required)</span>
   )
 }
 
 export function PartnerEnquiryForm() {
   const formId = useId()
   const loadedAt = useRef(Date.now())
+  const formRef = useRef<HTMLFormElement>(null)
+  const successRef = useRef<HTMLDivElement>(null)
+  const sendErrorRef = useRef<HTMLParagraphElement>(null)
+  const formLevelRef = useRef<HTMLParagraphElement>(null)
   const [state, setState] = useState<SubmitState>('idle')
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
-  const [formError, setFormError] = useState<string | null>(null)
+  const [sendError, setSendError] = useState<string | null>(null)
+  const [showEmailFallback, setShowEmailFallback] = useState(false)
 
   useEffect(() => {
     loadedAt.current = Date.now()
   }, [])
 
+  useLayoutEffect(() => {
+    if (state === 'success') {
+      successRef.current?.focus()
+      return
+    }
+    if (state !== 'error') return
+
+    if (sendError) {
+      sendErrorRef.current?.focus()
+      return
+    }
+    if (fieldErrors.form) {
+      formLevelRef.current?.focus()
+      return
+    }
+
+    const firstKey = FIELD_FOCUS_ORDER.find((key) => fieldErrors[key])
+    if (!firstKey || !formRef.current) return
+
+    if (firstKey === 'interest') {
+      const radio = formRef.current.querySelector<HTMLInputElement>('input[name="interest"]')
+      radio?.focus()
+      return
+    }
+
+    const idMap: Record<string, string> = {
+      name: `${formId}-name`,
+      email: `${formId}-email`,
+      phone: `${formId}-phone`,
+      company: `${formId}-company`,
+      website: `${formId}-website`,
+      firmDescription: `${formId}-firmDescription`,
+      clientBase: `${formId}-clientBase`,
+      message: `${formId}-message`,
+    }
+    const el = formRef.current.querySelector<HTMLElement>(`#${CSS.escape(idMap[firstKey] ?? '')}`)
+    el?.focus()
+  }, [state, sendError, fieldErrors, formId])
+
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setState('submitting')
     setFieldErrors({})
-    setFormError(null)
+    setSendError(null)
+    setShowEmailFallback(false)
 
     const form = event.currentTarget
     const data = new FormData(form)
@@ -55,6 +119,7 @@ export function PartnerEnquiryForm() {
         ok?: boolean
         error?: string
         fieldErrors?: FieldErrors
+        configured?: boolean
       }
 
       if (response.ok && json.ok) {
@@ -65,18 +130,31 @@ export function PartnerEnquiryForm() {
         return
       }
 
-      if (json.fieldErrors && typeof json.fieldErrors === 'object') {
-        setFieldErrors(json.fieldErrors)
+      const nextFieldErrors =
+        json.fieldErrors && typeof json.fieldErrors === 'object' ? json.fieldErrors : {}
+
+      if (response.status === 422 || response.status === 400) {
+        setFieldErrors(nextFieldErrors)
+        setState('error')
+        return
       }
-      setFormError(
-        json.error ||
-          'We could not send your enquiry. Email hello@fluentforward.com and we will pick it up.',
-      )
+
+      const failureMessage = json.error || PARTNER_ENQUIRY_SEND_FAILURE_MESSAGE
+      const includesEmail = failureMessage.includes(site.email)
+
+      if (response.status === 502 || response.status === 503 || response.status === 429) {
+        setSendError(failureMessage)
+        setShowEmailFallback(!includesEmail)
+        setState('error')
+        return
+      }
+
+      setSendError(failureMessage)
+      setShowEmailFallback(!includesEmail)
       setState('error')
     } catch {
-      setFormError(
-        `We could not send your enquiry. Email ${site.email} and we will pick it up.`,
-      )
+      setSendError(PARTNER_ENQUIRY_SEND_FAILURE_MESSAGE)
+      setShowEmailFallback(false)
       setState('error')
     }
   }
@@ -84,7 +162,9 @@ export function PartnerEnquiryForm() {
   if (state === 'success') {
     return (
       <div
-        className="rounded-card border border-line bg-paper p-8 md:p-10"
+        ref={successRef}
+        tabIndex={-1}
+        className="rounded-card border border-line bg-paper p-8 md:p-10 outline-none focus-visible:ring-2 focus-visible:ring-steel-soft"
         role="status"
         aria-live="polite"
       >
@@ -98,7 +178,10 @@ export function PartnerEnquiryForm() {
         <button
           type="button"
           className="mt-8 text-[0.9375rem] font-medium text-ink underline decoration-line-strong underline-offset-[5px] hover:text-accent"
-          onClick={() => setState('idle')}
+          onClick={() => {
+            loadedAt.current = Date.now()
+            setState('idle')
+          }}
         >
           Send another enquiry
         </button>
@@ -111,11 +194,11 @@ export function PartnerEnquiryForm() {
 
   return (
     <form
+      ref={formRef}
       id={formId}
       onSubmit={onSubmit}
       noValidate
       className="rounded-card border border-line bg-paper p-8 md:p-10"
-      aria-describedby={formError ? `${formId}-form-error` : undefined}
     >
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
         <label htmlFor={`${formId}-fax`}>Company fax</label>
@@ -128,26 +211,46 @@ export function PartnerEnquiryForm() {
         />
       </div>
 
-      {formError ? (
+      {sendError ? (
         <p
-          id={`${formId}-form-error`}
+          ref={sendErrorRef}
+          id={`${formId}-send-error`}
+          tabIndex={-1}
           role="alert"
-          className="mb-6 rounded-[14px] border border-line-strong bg-paper-2 px-4 py-3 text-[0.9375rem] text-ink"
+          className="mb-6 rounded-[14px] border border-line-strong bg-paper-2 px-4 py-3 text-[0.9375rem] text-ink outline-none focus-visible:ring-2 focus-visible:ring-steel-soft"
         >
-          {formError}{' '}
-          <a
-            href={`mailto:${site.email}`}
-            className="font-medium underline decoration-line-strong underline-offset-[5px] hover:text-accent"
-          >
-            {site.email}
-          </a>
+          {sendError}
+          {showEmailFallback ? (
+            <>
+              {' '}
+              <a
+                href={`mailto:${site.email}`}
+                className="font-medium underline decoration-line-strong underline-offset-[5px] hover:text-accent"
+              >
+                {site.email}
+              </a>
+            </>
+          ) : null}
+        </p>
+      ) : null}
+
+      {err('form') ? (
+        <p
+          ref={formLevelRef}
+          id={`${formId}-form-level-error`}
+          tabIndex={-1}
+          role="alert"
+          className="mb-6 rounded-[14px] border border-accent/40 bg-paper-2 px-4 py-3 text-[0.9375rem] text-ink outline-none focus-visible:ring-2 focus-visible:ring-steel-soft"
+        >
+          {err('form')}
         </p>
       ) : null}
 
       <div className="grid gap-6 md:grid-cols-2 md:gap-8">
         <div>
           <label htmlFor={`${formId}-name`} className="font-mono text-[12px] uppercase tracking-[0.08em] text-mist-d">
-            Name <span className="text-accent">*</span>
+            Name
+            <RequiredHint />
           </label>
           <input
             id={`${formId}-name`}
@@ -164,7 +267,8 @@ export function PartnerEnquiryForm() {
 
         <div>
           <label htmlFor={`${formId}-email`} className="font-mono text-[12px] uppercase tracking-[0.08em] text-mist-d">
-            Email <span className="text-accent">*</span>
+            Email
+            <RequiredHint />
           </label>
           <input
             id={`${formId}-email`}
@@ -197,7 +301,8 @@ export function PartnerEnquiryForm() {
 
         <div>
           <label htmlFor={`${formId}-company`} className="font-mono text-[12px] uppercase tracking-[0.08em] text-mist-d">
-            Company <span className="text-accent">*</span>
+            Company
+            <RequiredHint />
           </label>
           <input
             id={`${formId}-company`}
@@ -231,7 +336,8 @@ export function PartnerEnquiryForm() {
             htmlFor={`${formId}-firmDescription`}
             className="font-mono text-[12px] uppercase tracking-[0.08em] text-mist-d"
           >
-            What your firm does <span className="text-accent">*</span>
+            What your firm does
+            <RequiredHint />
           </label>
           <textarea
             id={`${formId}-firmDescription`}
@@ -247,7 +353,8 @@ export function PartnerEnquiryForm() {
 
         <div className="md:col-span-2">
           <label htmlFor={`${formId}-clientBase`} className="font-mono text-[12px] uppercase tracking-[0.08em] text-mist-d">
-            Client base / typical client size <span className="text-accent">*</span>
+            Client base / typical client size
+            <RequiredHint />
           </label>
           <textarea
             id={`${formId}-clientBase`}
@@ -261,15 +368,27 @@ export function PartnerEnquiryForm() {
           <FieldError id={`${formId}-client-error`} message={err('clientBase')} />
         </div>
 
-        <fieldset className="md:col-span-2">
+        <fieldset
+          className="md:col-span-2"
+          aria-invalid={Boolean(err('interest'))}
+          aria-describedby={
+            [err('interest') ? `${formId}-interest-error` : null, err('form') ? `${formId}-form-level-error` : null]
+              .filter(Boolean)
+              .join(' ') || undefined
+          }
+        >
           <legend className="font-mono text-[12px] uppercase tracking-[0.08em] text-mist-d">
-            Interest <span className="text-accent">*</span>
+            Interest
+            <RequiredHint />
           </legend>
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {partnersEnquiry.interestOptions.map((option) => (
               <label
                 key={option}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-[0.9375rem] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-steel-soft"
+                className={clsx(
+                  'inline-flex cursor-pointer items-center gap-2 rounded-full border bg-white px-4 py-2.5 text-[0.9375rem] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-steel-soft',
+                  err('interest') ? 'border-accent' : 'border-line',
+                )}
               >
                 <input
                   type="radio"
@@ -287,7 +406,8 @@ export function PartnerEnquiryForm() {
 
         <div className="md:col-span-2">
           <label htmlFor={`${formId}-message`} className="font-mono text-[12px] uppercase tracking-[0.08em] text-mist-d">
-            Message <span className="text-accent">*</span>
+            Message
+            <RequiredHint />
           </label>
           <textarea
             id={`${formId}-message`}

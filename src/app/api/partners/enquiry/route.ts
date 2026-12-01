@@ -4,7 +4,9 @@ import { NextResponse } from 'next/server'
 
 import { partnerEnquiryTransactionalBody } from '@/lib/partners/enquiry-loops'
 import {
+  PARTNER_ENQUIRY_SEND_FAILURE_MESSAGE,
   partnerEnquiryConfigured,
+  partnerEnquiryNotifyEmail,
   validatePartnerEnquiryBody,
 } from '@/lib/partners/enquiry-validate'
 import { loopsClientFromEnv } from '@/lib/planner/loops'
@@ -15,6 +17,12 @@ function idempotencyKey(input: { email: string; company: string; loadedAt: numbe
     .update(`${input.email}:${input.company}:${input.loadedAt}`)
     .digest('hex')
     .slice(0, 40)
+}
+
+function logLoopsSendFailure(error: unknown): void {
+  const message = error instanceof Error ? error.message : ''
+  const status = /failed: (\d{3})\b/.exec(message)?.[1]
+  console.error('[partners/enquiry] loops send failed', status ? `status=${status}` : 'status=unknown')
 }
 
 export async function POST(request: Request) {
@@ -48,16 +56,14 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        error:
-          'Partner enquiries are not configured on this deployment yet. Email hello@fluentforward.com instead.',
+        error: PARTNER_ENQUIRY_SEND_FAILURE_MESSAGE,
         configured: false,
       },
       { status: 503 },
     )
   }
 
-  const notifyEmail =
-    process.env.PARTNER_ENQUIRY_NOTIFY_EMAIL?.trim() || 'matthew.todd@fluentforward.com'
+  const notifyEmail = partnerEnquiryNotifyEmail()
   const transactionalId = process.env.LOOPS_PARTNER_ENQUIRY_TRANSACTIONAL_ID!.trim()
   const loops = loopsClientFromEnv()
 
@@ -76,12 +82,11 @@ export async function POST(request: Request) {
       }),
     )
   } catch (error) {
-    console.error('[partners/enquiry]', error)
+    logLoopsSendFailure(error)
     return NextResponse.json(
       {
         ok: false,
-        error:
-          'We could not send your enquiry. Email hello@fluentforward.com and we will pick it up.',
+        error: PARTNER_ENQUIRY_SEND_FAILURE_MESSAGE,
       },
       { status: 502 },
     )

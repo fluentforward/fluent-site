@@ -109,9 +109,20 @@ export function validatePartnerEnquiryBody(
   return { ok: true, data }
 }
 
+export const PARTNER_ENQUIRY_DEFAULT_NOTIFY_EMAIL = 'matthew.todd@fluentforward.com'
+
+/** Inbox for partner enquiry transactional emails. Override with PARTNER_ENQUIRY_NOTIFY_EMAIL. */
+export function partnerEnquiryNotifyEmail(): string {
+  return process.env.PARTNER_ENQUIRY_NOTIFY_EMAIL?.trim() || PARTNER_ENQUIRY_DEFAULT_NOTIFY_EMAIL
+}
+
 export function partnerEnquiryConfigured(): boolean {
   const apiKey = process.env.LOOPS_API_KEY?.trim()
   const transactionalId = process.env.LOOPS_PARTNER_ENQUIRY_TRANSACTIONAL_ID?.trim()
-  const notifyEmail = process.env.PARTNER_ENQUIRY_NOTIFY_EMAIL?.trim()
-  return Boolean(apiKey && transactionalId && notifyEmail)
+  return Boolean(apiKey && transactionalId)
 }
+
+export const partnerEnquiryFieldLimits = { ...LIMITS }
+
+export const PARTNER_ENQUIRY_SEND_FAILURE_MESSAGE =
+  "We couldn't send your enquiry just now. Please email hello@fluentforward.com and we'll pick it up."
