@@ -98,9 +98,9 @@ export const ctoTierCompare = {
     { label: 'Hiring and vendor decisions', advisory: 'On request', partner: 'Ongoing advisory input' },
     { label: 'Leadership report', advisory: 'Not included', partner: 'Monthly' },
     {
-      label: 'Scope in channel and sessions',
-      advisory: 'Working hours; advice, direction and review only',
-      partner: 'Working hours; advice, direction and review only',
+      label: 'What support covers',
+      advisory: 'Advice, direction and review, in working hours. We don\'t write or ship code.',
+      partner: 'Advice, direction and review, in working hours. We don\'t write or ship code.',
     },
   ],
 } as const
