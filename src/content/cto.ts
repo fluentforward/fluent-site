@@ -1,15 +1,15 @@
 export const ctoPageMeta = {
-  title: 'Fractional AI-led CTO | FluentForward',
+  title: 'Fractional Technical Leadership | FluentForward',
   description:
-    'FluentForward\'s Fractional AI-led CTO is a company-to-company managed service: leadership calls, architecture reviews, onboarding review, a decision log and direction for teams who already have developers.',
+    'Fractional Technical Leadership from FluentForward: a company-to-company fractional AI-led CTO service with leadership calls, architecture reviews, an onboarding review, a decision log and direction for teams who already have developers.',
 } as const
 
 export const ctoCalUrl = 'https://cal.com/matthew-todd' as const
 
 export const ctoHero = {
-  eyebrow: 'Fractional CTO',
+  eyebrow: 'Fractional Technical Leadership',
   lede:
-    'A company-to-company managed service from FluentForward. A senior FluentForward AI adviser sets technical direction through agreed deliverables: leadership calls, reviews, an onboarding review and a running log of key decisions. FluentForward works with your developers on architecture, priorities and AI direction. This is not additional dev capacity.',
+    'A fractional AI-led CTO, delivered as a company-to-company managed service from FluentForward. A senior FluentForward AI adviser sets technical direction through agreed deliverables: leadership calls, reviews, an onboarding review and a running log of key decisions. FluentForward works with your developers on architecture, priorities and AI direction. This is not additional dev capacity.',
 } as const
 
 export const ctoAudience = {
@@ -44,7 +44,7 @@ const directAccess =
 export const ctoTiers: readonly CtoTier[] = [
   {
     id: 'advisory',
-    name: 'Fractional Technical Leadership',
+    name: 'Startup',
     price: '£4,000',
     priceNote: 'per month plus VAT',
     summary: 'Weekly leadership alignment and batched reviews for a lean engineering setup.',
@@ -67,7 +67,7 @@ export const ctoTiers: readonly CtoTier[] = [
     summary: 'Higher cadence with developers, AI-led delivery practice and leadership depth.',
     premium: true,
     features: [
-      'Everything in Fractional Technical Leadership',
+      'Everything in Startup, plus:',
       'Two strategy calls a week with the founders or leadership',
       'Live calls with your developers for software design and code reviews',
       'Building AI-driven development into the team (tools, workflows, standards and coaching your developers)',
@@ -75,8 +75,6 @@ export const ctoTiers: readonly CtoTier[] = [
       'Help hiring developers',
       'Technical support for investors and due diligence',
       'One on-site day a month',
-      'Otherwise remote, working hours only; advice, direction and review, not writing or shipping code',
-      'On-site intensive days at £800 a day plus travel, booked as needed',
     ],
   },
 ] as const
@@ -194,7 +192,7 @@ export const ctoHowItWorks = {
     },
     {
       title: 'Choose a tier',
-      body: 'Fractional Technical Leadership or Scale, based on the cadence and depth you need.',
+      body: 'Startup or Scale, based on the cadence and depth you need.',
     },
     {
       title: 'Kick off',
@@ -248,7 +246,7 @@ export const ctoFaq = {
         'It is a monthly managed service with a fixed set of deliverables and a published call rhythm, not a one-off document or build phase.',
     },
     {
-      question: 'Can we switch between Fractional Technical Leadership and Scale?',
+      question: 'Can we switch between Startup and Scale?',
       answer:
         'Yes, with one month\'s notice from either tier.',
     },
