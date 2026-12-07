@@ -17,7 +17,7 @@ export const ctoAudience = {
   heading: 'Founders and leaders with developers who need clear technical direction.',
   goodFit: [
     'You have in-house or contracted developers and need architecture and prioritisation support.',
-    'AI and automation matter to the business but no one owns trade-offs and a clear technical thread ongoing.',
+    'AI and automation matter to the business, but no one owns the technical trade-offs or keeps the direction consistent.',
     'You want structured guidance on hiring, vendors and build-vs-buy without a full-time CTO hire.',
     'You value defined deliverables: live sessions, written reviews, an onboarding review and a decision log.',
   ],
@@ -55,7 +55,7 @@ export const ctoTiers: readonly CtoTier[] = [
       'Advice on vendor and AI platform choices',
       'An onboarding review in the first two weeks (stack, code, security and data basics)',
       'A running log of key technical decisions',
-      'Otherwise remote, working hours only; advice, direction and review, not writing or shipping code',
+      'Remote, working hours only; advice, direction and review, not writing or shipping code',
       'On-site intensive days at £800 a day plus travel, booked as needed',
     ],
   },
@@ -111,8 +111,8 @@ export const ctoTierCompare = {
       advisory: 'Not included',
       partner: 'Tools, workflows, standards and coaching',
     },
-    { label: 'Sprint and backlog direction', advisory: 'Light touch', partner: 'Regular guidance' },
-    { label: 'Help hiring developers', advisory: 'On request', partner: 'Included' },
+    { label: 'Sprint and backlog direction', advisory: 'Not included', partner: 'Included' },
+    { label: 'Help hiring developers', advisory: 'Not included', partner: 'Included' },
     {
       label: 'Investor and due diligence support',
       advisory: 'Not included',
@@ -211,7 +211,7 @@ export const ctoTerms = {
   items: [
     '3-month initial term, then one month\'s notice.',
     'Billed monthly in advance.',
-    'Otherwise remote; working hours only; no on-call or out-of-hours work.',
+    'Remote by default; working hours only; no on-call or out-of-hours work.',
     'Advice, direction and review only; FluentForward does not write or ship code in your repositories.',
     'On-site intensive days at £800 a day plus travel, booked as needed (Scale includes one on-site day a month).',
     'FluentForward keeps its own methods and intellectual property; there is no exclusivity.',
