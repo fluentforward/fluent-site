@@ -214,7 +214,7 @@ export const ctoTerms = {
     'Remote by default; working hours only; no on-call or out-of-hours work.',
     'Advice, direction and review only; FluentForward does not write or ship code in your repositories.',
     'On-site intensive days at £800 a day plus travel, booked as needed (Scale includes one on-site day a month).',
-    'FluentForward keeps its own methods and intellectual property; there is no exclusivity.',
+    'FluentForward keeps its own methods and intellectual property. No exclusivity by default; we can agree not to take on technical leadership work for your direct competitors.',
     'Prices shown plus VAT.',
   ],
 } as const
@@ -258,7 +258,7 @@ export const ctoFaq = {
     {
       question: 'Who owns methods and IP? Is work exclusive?',
       answer:
-        'FluentForward keeps its own methods and intellectual property. The service is not exclusive: we may work with other clients, and you retain your own IP in your systems and data.',
+        'FluentForward keeps its own methods and intellectual property, and you keep the IP in your own systems and data. There is no exclusivity by default. If it matters to you, we can agree not to take on technical leadership work for your direct competitors while we work together.',
     },
     {
       question: 'What tools and stacks do you work with?',
