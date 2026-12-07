@@ -37,17 +37,17 @@ function TierCompareTable() {
   return (
     <div className="mt-10 overflow-x-auto">
       <table className="w-full min-w-[32rem] border-collapse text-left text-[0.9375rem] leading-[1.72]">
-        <caption className="sr-only">Compare CTO Advisory and CTO Partner</caption>
+        <caption className="sr-only">Compare Startup and Scale</caption>
         <thead>
           <tr className="border-b border-line">
             <th scope="col" className="py-4 pr-4 font-mono text-[12px] uppercase tracking-[0.08em] text-mist-d">
               Included
             </th>
             <th scope="col" className="py-4 px-4 font-display text-[1rem] font-medium text-ink">
-              Advisory
+              Startup
             </th>
             <th scope="col" className="py-4 pl-4 font-display text-[1rem] font-medium text-ink">
-              Partner
+              Scale
             </th>
           </tr>
         </thead>
@@ -113,7 +113,7 @@ export default function CtoPage() {
         <Reveal className="relative max-w-4xl">
           <Eyebrow tone="dark">{ctoHero.eyebrow}</Eyebrow>
           <Heading as="h1" size="display-sm" tone="dark" className="mt-5 md:mt-6">
-            Fractional AI-led CTO, <AccentPhrase>as a service.</AccentPhrase>
+            Fractional Technical Leadership, <AccentPhrase>as a service.</AccentPhrase>
           </Heading>
           <Lede tone="dark" className="mt-6 max-w-prose md:mt-7">
             {ctoHero.lede}
