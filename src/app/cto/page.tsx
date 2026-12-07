@@ -37,17 +37,19 @@ function TierCompareTable() {
   return (
     <div className="mt-10 overflow-x-auto">
       <table className="w-full min-w-[32rem] border-collapse text-left text-[0.9375rem] leading-[1.72]">
-        <caption className="sr-only">Compare CTO Advisory and CTO Partner</caption>
+        <caption className="sr-only">
+          Compare Fractional Technical Leadership and Scale
+        </caption>
         <thead>
           <tr className="border-b border-line">
             <th scope="col" className="py-4 pr-4 font-mono text-[12px] uppercase tracking-[0.08em] text-mist-d">
               Included
             </th>
             <th scope="col" className="py-4 px-4 font-display text-[1rem] font-medium text-ink">
-              Advisory
+              Technical leadership
             </th>
             <th scope="col" className="py-4 pl-4 font-display text-[1rem] font-medium text-ink">
-              Partner
+              Scale
             </th>
           </tr>
         </thead>

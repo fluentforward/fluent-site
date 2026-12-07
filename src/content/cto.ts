@@ -1,7 +1,7 @@
 export const ctoPageMeta = {
   title: 'Fractional AI-led CTO | FluentForward',
   description:
-    'FluentForward\'s Fractional AI-led CTO is a company-to-company managed service: roadmaps, architecture reviews, leadership reports and decision guidance for teams who already have developers.',
+    'FluentForward\'s Fractional AI-led CTO is a company-to-company managed service: leadership calls, architecture reviews, onboarding review, a decision log and direction for teams who already have developers.',
 } as const
 
 export const ctoCalUrl = 'https://cal.com/matthew-todd' as const
@@ -9,7 +9,7 @@ export const ctoCalUrl = 'https://cal.com/matthew-todd' as const
 export const ctoHero = {
   eyebrow: 'Fractional CTO',
   lede:
-    'A company-to-company managed service from FluentForward. A senior FluentForward AI adviser sets technical direction through agreed deliverables: sessions, reviews, roadmaps and reports. FluentForward works with your developers on architecture, priorities and AI direction. This is not additional dev capacity.',
+    'A company-to-company managed service from FluentForward. A senior FluentForward AI adviser sets technical direction through agreed deliverables: leadership calls, reviews, an onboarding review and a running log of key decisions. FluentForward works with your developers on architecture, priorities and AI direction. This is not additional dev capacity.',
 } as const
 
 export const ctoAudience = {
@@ -17,9 +17,9 @@ export const ctoAudience = {
   heading: 'Founders and leaders with developers who need clear technical direction.',
   goodFit: [
     'You have in-house or contracted developers and need architecture and prioritisation support.',
-    'AI and automation are on the roadmap but no one owns trade-offs and a written plan ongoing.',
+    'AI and automation matter to the business but no one owns trade-offs and a clear technical thread ongoing.',
     'You want structured guidance on hiring, vendors and build-vs-buy without a full-time CTO hire.',
-    'You value defined deliverables: live sessions, written reviews and a refreshed roadmap.',
+    'You value defined deliverables: live sessions, written reviews, an onboarding review and a decision log.',
   ],
   lessSuited: [
     'You need extra developers to ship features (see the 10-Day Agent Build for scoped agent delivery).',
@@ -38,69 +38,98 @@ export type CtoTier = {
   premium?: boolean
 }
 
+const directAccess =
+  'Direct access in your Slack or Teams, prioritising your technical lead and developers' as const
+
 export const ctoTiers: readonly CtoTier[] = [
   {
     id: 'advisory',
-    name: 'CTO Advisory',
+    name: 'Fractional Technical Leadership',
     price: '£4,000',
     priceNote: 'per month plus VAT',
-    summary: 'Weekly leadership session and batched reviews for a lean engineering setup.',
+    summary: 'Weekly leadership alignment and batched reviews for a lean engineering setup.',
     features: [
-      'One scheduled tech-lead session each week',
-      'Shared Teams or Slack channel for developer questions; replies by the next working day, batched where sensible',
+      'A weekly call with the founders or leadership to agree strategy and the week\'s technical objectives',
+      directAccess,
       'Batched architecture and code-direction reviews',
-      '90-day AI and tech roadmap, refreshed monthly',
-      'Working hours only; advice, direction and review, not writing or shipping code',
+      'Advice on vendor and AI platform choices',
+      'An onboarding review in the first two weeks (stack, code, security and data basics)',
+      'A running log of key technical decisions',
+      'Otherwise remote, working hours only; advice, direction and review, not writing or shipping code',
+      'On-site intensive days at £800 a day plus travel, booked as needed',
     ],
   },
   {
     id: 'partner',
-    name: 'CTO Partner',
+    name: 'Scale',
     price: '£7,500',
     priceNote: 'per month plus VAT',
-    summary: 'Higher cadence, richer reporting and faster written turnaround.',
+    summary: 'Higher cadence with developers, AI-led delivery practice and leadership depth.',
     premium: true,
     features: [
-      'Everything in CTO Advisory',
-      'Two scheduled tech-lead sessions each week; short ad-hoc calls count within these, not on top',
-      'Shared channel: same-day replies on urgent blockers; other developer questions by the next working day',
-      'Sprint and backlog direction: written reviews and recommendations',
-      'Advises on hiring and vendor decisions',
-      'Monthly leadership report',
-      'Working hours only; advice, direction and review, not writing or shipping code',
+      'Everything in Fractional Technical Leadership',
+      'Two strategy calls a week with the founders or leadership',
+      'Live calls with your developers for software design and code reviews',
+      'Building AI-driven development into the team (tools, workflows, standards and coaching your developers)',
+      'Sprint and backlog direction',
+      'Help hiring developers',
+      'Technical support for investors and due diligence',
+      'One on-site day a month',
+      'Otherwise remote, working hours only; advice, direction and review, not writing or shipping code',
+      'On-site intensive days at £800 a day plus travel, booked as needed',
     ],
   },
 ] as const
 
 export const ctoTierCompare = {
-  eyebrow: 'Advisory vs Partner',
-  heading: 'Same service. More deliverables on Partner.',
+  eyebrow: 'Compare tiers',
+  heading: 'Same service. More depth on Scale.',
   rows: [
-    { label: 'Live tech-lead sessions', advisory: '1 per week', partner: '2 per week' },
     {
-      label: 'Shared Teams or Slack channel (developers)',
-      advisory: 'Included',
+      label: 'Strategy calls with founders or leadership',
+      advisory: '1 per week',
+      partner: '2 per week',
+    },
+    {
+      label: 'Direct access in Slack or Teams',
+      advisory: 'Included; prioritising your technical lead and developers',
+      partner: 'Included; prioritising your technical lead and developers',
+    },
+    {
+      label: 'Live calls with your developers (design and code review)',
+      advisory: 'Not included',
       partner: 'Included',
     },
+    { label: 'Architecture and code-direction reviews', advisory: 'Batched', partner: 'Batched' },
     {
-      label: 'Developer questions in channel',
-      advisory: 'Next working day; batched where sensible',
-      partner: 'Urgent blockers same working day; others next working day',
+      label: 'Onboarding review (first two weeks)',
+      advisory: 'Stack, code, security and data basics',
+      partner: 'Stack, code, security and data basics',
+    },
+    { label: 'Log of key technical decisions', advisory: 'Included', partner: 'Included' },
+    { label: 'Vendor and AI platform advice', advisory: 'Included', partner: 'Included' },
+    {
+      label: 'AI-driven development in the team',
+      advisory: 'Not included',
+      partner: 'Tools, workflows, standards and coaching',
+    },
+    { label: 'Sprint and backlog direction', advisory: 'Light touch', partner: 'Regular guidance' },
+    { label: 'Help hiring developers', advisory: 'On request', partner: 'Included' },
+    {
+      label: 'Investor and due diligence support',
+      advisory: 'Not included',
+      partner: 'Included',
+    },
+    { label: 'On-site day included each month', advisory: 'Not included', partner: 'One day' },
+    {
+      label: 'Extra on-site intensive days',
+      advisory: '£800 a day plus travel, booked as needed',
+      partner: '£800 a day plus travel, booked as needed',
     },
     {
-      label: 'Short ad-hoc calls',
-      advisory: 'Within the weekly session',
-      partner: 'Within the two weekly sessions, not on top',
-    },
-    { label: 'Architecture and code-direction reviews', advisory: 'Batched', partner: 'Batched, higher priority' },
-    { label: '90-day AI and tech roadmap', advisory: 'Refreshed monthly', partner: 'Refreshed monthly' },
-    { label: 'Sprint and backlog direction', advisory: 'Light touch', partner: 'Regular written guidance' },
-    { label: 'Hiring and vendor decisions', advisory: 'On request', partner: 'Ongoing advisory input' },
-    { label: 'Leadership report', advisory: 'Not included', partner: 'Monthly' },
-    {
-      label: 'What support covers',
-      advisory: 'Advice, direction and review, in working hours. We don\'t write or ship code.',
-      partner: 'Advice, direction and review, in working hours. We don\'t write or ship code.',
+      label: 'How we work',
+      advisory: 'Remote, working hours, no on-call. Advice, direction and review; we do not write or ship code.',
+      partner: 'Remote, working hours, no on-call. Advice, direction and review; we do not write or ship code.',
     },
   ],
 } as const
@@ -115,7 +144,7 @@ export const ctoModelCompare = {
     {
       label: 'Primary role',
       values: [
-        'Defined leadership deliverables: roadmap, reviews, reports, decision guidance',
+        'Defined leadership deliverables: reviews, sessions, decision log, direction',
         'Employed executive owning the function',
         'Delivers scoped work or staff augmentation',
       ],
@@ -139,7 +168,7 @@ export const ctoModelCompare = {
     {
       label: 'Continuity',
       values: [
-        'Deliverables repeat each month; roadmap and reports carry context forward',
+        'Deliverables repeat each month; the decision log and reviews carry context forward',
         'High if the hire stays; painful if they leave',
         'Depends on individuals assigned; context may reset each engagement',
       ],
@@ -147,7 +176,7 @@ export const ctoModelCompare = {
     {
       label: 'AI and agent direction',
       values: [
-        'Core focus in roadmap, reviews and reports alongside architecture',
+        'Core focus in reviews, sessions and vendor choices alongside architecture',
         'Varies with the individual you hire',
         'Usually implementation-led unless scoped explicitly',
       ],
@@ -165,15 +194,15 @@ export const ctoHowItWorks = {
     },
     {
       title: 'Choose a tier',
-      body: 'Advisory or Partner, based on the cadence and depth of deliverables you need.',
+      body: 'Fractional Technical Leadership or Scale, based on the cadence and depth you need.',
     },
     {
       title: 'Kick off',
-      body: 'FluentForward agrees session timing and a shared Teams or Slack channel, reviews material you share, and publishes the first 90-day roadmap.',
+      body: 'FluentForward agrees session timing, sets up direct access in your Slack or Teams, and starts the onboarding review and decision log.',
     },
     {
       title: 'Deliver month to month',
-      body: 'Scheduled sessions, shared-channel replies, batched reviews and monthly roadmap refresh follow the tier you chose.',
+      body: 'Scheduled calls, direct access, batched reviews and ongoing decision logging follow the tier you chose.',
     },
   ],
 } as const
@@ -184,8 +213,10 @@ export const ctoTerms = {
   items: [
     '3-month initial term, then one month\'s notice.',
     'Billed monthly in advance.',
-    'Working hours only; no on-call or out-of-hours work.',
-    'Shared Teams or Slack channel included on both tiers; advice, direction and review only, not writing or shipping code in your repositories.',
+    'Otherwise remote; working hours only; no on-call or out-of-hours work.',
+    'Advice, direction and review only; FluentForward does not write or ship code in your repositories.',
+    'On-site intensive days at £800 a day plus travel, booked as needed (Scale includes one on-site day a month).',
+    'FluentForward keeps its own methods and intellectual property; there is no exclusivity.',
     'Prices shown plus VAT.',
   ],
 } as const
@@ -209,17 +240,27 @@ export const ctoFaq = {
     {
       question: 'Does FluentForward write code in our repositories?',
       answer:
-        'No. Deliverables are direction, reviews, roadmaps and reports, including guidance in your shared Teams or Slack channel. FluentForward does not write or ship production code in your repositories.',
+        'No. Deliverables are direction, reviews, the onboarding review and decision log, plus guidance through your Slack or Teams and live calls. FluentForward does not write or ship production code in your repositories.',
     },
     {
       question: 'How is this different from a consultancy project?',
       answer:
-        'It is a monthly managed service with a fixed set of deliverables and a published session rhythm, not a one-off document or build phase.',
+        'It is a monthly managed service with a fixed set of deliverables and a published call rhythm, not a one-off document or build phase.',
     },
     {
-      question: 'Can we switch between Advisory and Partner?',
+      question: 'Can we switch between Fractional Technical Leadership and Scale?',
       answer:
         'Yes, with one month\'s notice from either tier.',
+    },
+    {
+      question: 'What are on-site days for?',
+      answer:
+        'Optional intensive days at £800 a day plus travel for workshops, leadership alignment or pairing with your team when remote is not enough. Scale includes one on-site day a month; either tier can book extra days as needed.',
+    },
+    {
+      question: 'Who owns methods and IP? Is work exclusive?',
+      answer:
+        'FluentForward keeps its own methods and intellectual property. The service is not exclusive: we may work with other clients, and you retain your own IP in your systems and data.',
     },
     {
       question: 'What tools and stacks do you work with?',
