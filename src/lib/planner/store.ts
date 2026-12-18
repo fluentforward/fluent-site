@@ -499,6 +499,7 @@ export async function listPlannerAdmin() {
 }
 
 export async function listUnsentClaims(): Promise<PlannerSessionRow[]> {
+  // Skip sessions claimed in the last 20s so cron does not race claim → waitUntil(deliverPlan).
   const cutoff = new Date(Date.now() - 20_000)
   return getDb()
     .select()
@@ -512,7 +513,8 @@ export async function listUnsentClaims(): Promise<PlannerSessionRow[]> {
         lt(plannerSessions.deliveryAttempts, 8),
       ),
     )
-    .limit(3)
+    // Daily cron: batch retries in one run (claim path handles immediate delivery).
+    .limit(25)
 }
 
 export async function runRetention(): Promise<{ purged: number; deleted: number }> {

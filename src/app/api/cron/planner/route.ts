@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { isDatabaseConfigured } from '@/db'
 import { retryUnsentPlans } from '@/lib/planner/deliver'
 
+/** Vercel Cron: daily at 03:00 UTC — retries failed plan delivery and runs DB retention. */
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60

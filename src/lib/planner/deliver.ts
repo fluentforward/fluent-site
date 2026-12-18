@@ -180,9 +180,7 @@ export async function retryUnsentPlans(): Promise<number> {
   for (const session of pending) {
     await deliverPlan(session.id)
   }
-  const now = new Date()
-  if (now.getUTCHours() === 3 && now.getUTCMinutes() < 5) {
-    await runRetention()
-  }
+  // Retention runs once per day via the Vercel cron schedule (03:00 UTC).
+  await runRetention()
   return pending.length
 }
